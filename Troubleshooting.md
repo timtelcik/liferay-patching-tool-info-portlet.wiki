@@ -237,3 +237,58 @@ java.lang.UnsupportedClassVersionError: au/com/permeance/liferay/portlet/patchin
 Upgrade JRE/JDK from (Oracle) 1.6.x to 1.7.x.
 
 _NOTE: Oracle JRE/JDK 1.7.x is recommended._
+
+
+## Topic - Patching tool info portlet x.x does not work when deployed to Glassfish 3.x, Glassfish 4.x or Payara 4.x
+
+### Affected Products
+
+* Liferay Portal 6.1 EE
+
+### Symptom(s)
+
+Patching tool info portlet displays the following error message:
+
+```
+Your request failed to complete.
+Unable to run Patching Tool.
+Error Type: java.lang.Exception
+
+Error Message: Error running patching tool : Error executing patching tool command : Patching tool home folder does not exist : C:\payara41\patching-tool
+Error Exception: java.lang.Exception: Error running patching tool : Error executing patching tool command : Patching tool home folder does not exist : C:\payara41\patching-tool
+```
+
+
+### Related Issues
+
+ * Under Glassfish/Payara searches PatchTool in wrong folder 
+   * https://github.com/permeance/liferay-patching-tool-info-portlet/issues/5
+
+
+### Solution(s)
+
+#### Solution 1 - Create symbolic link to patching tool info portlet
+
+Create a symbolic link to the Liferay Portal patching tool folder from the Glassfish or Payara home folder.
+
+e.g. using mklink command for Windows 2012
+
+```
+C:> mklink  /d   C:\glassfish4\glassfish\domains\domain1\patching-tool  C:\glassfish4\patching-tool
+```
+
+e.g. using ln command for Unix, Linux or Mac OS X
+
+```
+$ ln -s  /opt/glassfish4/domains/domain1/patching-tool
+  /opt/glassfish4/patching-tool  
+```
+
+
+#### References 
+
+ * How To Create SYMLINK’s on Windows 2012 R2 Server Using mklink 
+   * http://lifeofageekadmin.com/create-symlinks-windows-2012-r2-server/
+
+ * Payara Server Home
+   * https://www.payara.fish/
